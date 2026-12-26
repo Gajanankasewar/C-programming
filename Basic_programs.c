@@ -200,3 +200,125 @@ int main()
 }
 
 
+//positive , Negative and zero
+
+#include <stdio.h>
+
+int main()
+{
+    int num;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if (num > 0)
+    {
+        printf("Positive number");
+    }
+    else if (num < 0)
+    {
+        printf("Negative number");
+    }
+    else
+    {
+        printf("Zero");
+    }
+
+    return 0;
+}
+
+ 
+//Armstrong Number
+
+#include <stdio.h>
+
+int main()
+{
+    int num, original, rem, result = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    original = num;
+
+    while (num > 0)
+    {
+        rem = num % 10;
+        result = result + (rem * rem * rem);
+        num = num / 10;
+    }
+
+    if (original == result)
+    {
+        printf("Armstrong Number");
+    }
+    else
+    {
+        printf("Not an Armstrong Number");
+    }
+
+    return 0;
+}
+
+
+//Sum of Digits
+
+#include <stdio.h>
+
+int main()
+{
+    int num, rem, sum = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    while (num > 0)
+    {
+        rem = num % 10;
+        sum = sum + rem;
+        num = num / 10;
+    }
+
+    printf("Sum of digits = %d", sum);
+
+    return 0;
+}
+
+
+//Count Vowels and Consonants
+
+#include <stdio.h>
+
+int main()
+{
+    char str[100];
+    int i, vowels = 0, consonants = 0;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    for (i = 0; str[i] != '\0'; i++)
+    {
+        if ((str[i] >= 'a' && str[i] <= 'z') ||
+            (str[i] >= 'A' && str[i] <= 'Z'))
+        {
+            if (str[i] == 'a' || str[i] == 'e' ||
+                str[i] == 'i' || str[i] == 'o' ||
+                str[i] == 'u' || str[i] == 'A' ||
+                str[i] == 'E' || str[i] == 'I' ||
+                str[i] == 'O' || str[i] == 'U')
+            {
+                vowels++;
+            }
+            else
+            {
+                consonants++;
+            }
+        }
+    }
+
+    printf("Vowels = %d\n", vowels);
+    printf("Consonants = %d", consonants);
+
+    return 0;
+}
