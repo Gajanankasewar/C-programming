@@ -322,3 +322,44 @@ int main()
 
     return 0;
 }
+
+
+
+//Check Strong Number
+
+#include <stdio.h>
+
+int main()
+{
+    int num, original, rem, fact, sum = 0, i;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    original = num;
+
+    while (num > 0)
+    {
+        rem = num % 10;
+        fact = 1;
+
+        for (i = 1; i <= rem; i++)
+        {
+            fact = fact * i;
+        }
+
+        sum = sum + fact;
+        num = num / 10;
+    }
+
+    if (sum == original)
+    {
+        printf("Strong Number");
+    }
+    else
+    {
+        printf("Not a Strong Number");
+    }
+
+    return 0;
+}
